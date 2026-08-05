@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Food Dashboard - District Delights TN</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fffef6;
+      color: #051809;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #449361;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      list-style-type: none;
+      padding: 0;
+      margin-top: 10px;
+    }
+
+    nav ul li {
+      margin: 0 10px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav ul li a:hover {
+      text-decoration: underline;
+    }
+
+    .main-container {
+      display: flex;
+      flex-direction: row;
+      padding: 20px;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .all-foods {
+      flex: 1;
+    }
+
+    .all-foods #all-foods-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .favorites {
+      width: 30%;
+      min-width: 250px;
+      background-color: #80ad8225;
+      padding: 10px;
+      border-left: 2px solid #e2e2e2;
+      border-radius: 8px;
+      overflow-y: auto;
+      max-height: 90vh;
+    }
+
+    .section-title {
+      margin-bottom: 10px;
+    }
+
+    .food-card {
+      background-color: #17a24000;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .food-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 8px 15px;
+      background-color: #269013;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #145014;
+    }
+
+    .reset-btn {
+      background-color: #c0392b;
+      margin-bottom: 15px;
+    }
+
+    .reset-btn:hover {
+      background-color: #a93226;
+    }
+
+    @media (max-width: 768px) {
+      .main-container {
+        flex-direction: column;
+      }
+
+      .favorites {
+        width: 100%;
+        margin-top: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <h1>DISTRICT DELIGHTS TN</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="popular-dishes&its locations.html">Popular Dishes & Its Locations</a></li>
+        <li><a href="festive&seasonal calender.html">Festive & Seasonal Calendar</a></li>
+        <li><a href="about-us.html">About Us</a></li>
+        <li><a href="contact-us.html">Contact Us</a></li>
+        <li><a href="reviews-and-ratings.html">Reviews & Ratings</a></li>
+        <li><a href="Personalized Food Dashboard.html">Personalized Food Dashboard</a></li>
+        <li><a href="Food Photography Gallery.html">Food Photography Gallery</a></li>
+                <li><a href="auth.html">Login</a></li>
+
+      </ul>
+    </nav>
+  </header>
+
+  <div class="main-container">
+    <!-- Left: All food items -->
+    <div class="all-foods">
+<h2 class="section-title">All Dishes 🍛</h2>
+<input
+  type="text"
+  id="searchBar"
+  placeholder="Search dishes..."
+  spellcheck="false"
+  autocomplete="off"
+  style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 6px; font-size: 16px;"
+/>
+      <div id="all-foods-list"></div>
+    </div>
+
+    <!-- Right: Favorites -->
+    <div class="favorites">
+      <h2 class="section-title">❤️ Favorites</h2>
+      <button class="reset-btn" onclick="clearFavorites()">Clear All</button>
+      <div id="favorites-list"></div>
+    </div>
+  </div>
+
+  <script>
+    const foodData = {
+  "Jigarthanda": { img: "images/jigarthanda.jpg", location: "Vilakuthoon, Madurai", desc: "A refreshing Madurai drink made with milk, almond gum, and ice cream." },
+  "Kari Dosa": { img: "images/karidosa.jpg", location: "Konar Mess, Madurai", desc: "A thick dosa topped with spicy mutton keema." },
+  "Madurai Mutton Biryani": { img: "images/muttonbiriyani.jpg", location: "Temple Prasadam, Madurai", desc: "Aromatic biryani with tender mutton and rich spices." },
+  "Paruthi Paal": { img: "images/paruthipaal.jpg", location: "Street Vendors, Madurai", desc: "A nutritious drink made from cottonseed milk." },
+  "Bun Parotta": { img: "images/bunparotta.jpg", location: "Sri Meenakshi Bun Parotta Stall, Madurai", desc: "Fluffy and layered parotta, best served with curry." },
+  "Dindigul Biryani": { img: "images/biryani.jpg", location: "Dindigul Thalappakatti", desc: "Aromatic biryani made with short-grain rice, tender mutton, and local spices." },
+  "Dindigul Chicken Fry": { img: "images/chickenfry.jpg", location: "Venu Biryani", desc: "Crispy, spicy chicken fry, perfect with biryani or on its own." },
+  "Kothu Parotta": { img: "images/parotta1.jpg", location: "Sree Murugan Hotel", desc: "Shredded parotta mixed with spicy meat, eggs, and spices." },
+  "Dindigul Tea": { img: "images/tea.jpg", location: "Bus Stand Tea Shops", desc: "Strong, flavorful tea enjoyed with snacks." },
+  "Fried Fish": { img: "images/friedfish.jpg", location: "Dindigul Fish Fry Stall", desc: "Crispy fried fish, a popular street snack." },
+  "Tirunelveli Halwa": { img: "images/halwa.jpg", location: "Iruttu Kadai", desc: "Rich halwa made with wheat and ghee." },
+  "Nellai Sweets": { img: "images/nellaisweets.jpg", location: "Nellai Sweets Shop", desc: "Traditional sweets like Mysore Pak and Boondi Ladoo." },
+  "Tirupur Kebab": { img: "images/kebab.jpg", location: "Saravana Kebab House", desc: "Juicy, flavorful kebabs grilled to perfection." },
+  "Chappathi with Mutton Curry": { img: "images/chappathicurry.jpg", location: "Anbu Mess", desc: "Soft chappathis with spicy mutton curry." },
+  "Fried Rice": { img: "images/friedrice.jpg", location: "Tamil Nadu Biryani Centre", desc: "Fluffy fried rice served with meats or veggies." },
+  "Dosa with Sambar": { img: "images/dosa.jpg", location: "Tasty Dosa Shop", desc: "Crispy dosa with sambar and chutneys." },
+  "Coimbatore Biryani": { img: "images/biryani1.jpg", location: "Shree Anandhaas", desc: "A fragrant and flavorful biryani with local spices and tender meat." },
+  "Vada Pav": { img: "images/vadapav.jpg", location: "Coimbatore Street Vendors", desc: "Spiced potato patty in a bun with chutneys, popular street food." },
+  "Cotton Hill Saag": { img: "images/cotton.jpg", location: "Cotton Hill Market", desc: "Nutritious green saag made with fresh greens and spices." },
+  "Parotta with Salna": { img: "images/salna.jpg", location: "Selvi Mess", desc: "Flaky parotta served with a spicy and aromatic curry." },
+  "Filter Coffee - Coimbatore": { img: "images/coffee.jpg", location: "Coimbatore Cafes", desc: "Strong and aromatic South Indian filter coffee." },
+  "Trichy Biryani": { img: "images/biryani2.jpg", location: "Sri Krishna Biryani", desc: "Spicy biryani with tender meat and rich flavors." },
+  "Parotta with Mutton Curry": { img: "images/parotta2.jpg", location: "Anbu Mess", desc: "Soft parotta paired with flavorful mutton curry." },
+  "Vadai - Trichy": { img: "images/vadai.jpg", location: "Kaveri Snacks", desc: "Crispy lentil fritters served with chutneys." },
+  "Idiyappam with Curry": { img: "images/idiyappam.jpg", location: "Vasantha Bhavan", desc: "Steamed rice noodles with spicy coconut/chicken curry." },
+  "Trichy Special Tiffin": { img: "images/tiffin.jpg", location: "Babu's Tiffin Centre", desc: "Combo of idli, dosa, vada with sambar and chutneys." },
+  "Chennai Biryani": { img: "images/biryani3.jpg", location: "Star Biryani", desc: "Flavorful biryani with long-grain rice and unique spices." },
+  "Sambar Rice": { img: "images/sambarrice.jpg", location: "Mami Tiffin Center", desc: "Rice with tangy sambar, vegetables, and sides." },
+  "Idli and Dosa": { img: "images/idlidosa.jpg", location: "Murugan Idli Shop", desc: "South Indian breakfast of fluffy idlis and crispy dosas." },
+  "Filter Coffee - Chennai": { img: "images/coffee.jpg", location: "Indian Coffee House", desc: "Strong filter coffee made with fresh beans and milk." },
+  "Kothu Parotta - Chennai": { img: "images/parotta3.jpg", location: "Parotta Kada", desc: "Shredded parotta stir-fried with curry, egg, and meat." },
+  "Salem Biryani": { img: "images/biryani6.jpg", location: "Selvi Mess", desc: "Biryani with aromatic rice and tender meat." },
+  "Salem Mango Pickle": { img: "images/pickle.jpg", location: "Salem Markets", desc: "Tangy pickle made from raw mangoes and spices." },
+  "Salem Special Sweets": { img: "images/sweet2.jpg", location: "Krishna Sweets", desc: "Traditional sweets like mysore pak and laddoos." },
+  "Parotta with Kurma": { img: "images/parotta7.jpg", location: "Anbu Parotta Kadai", desc: "Soft parottas served with spicy vegetable kurma." },
+  "Tea and Snacks": { img: "images/tea1.jpg", location: "Salem Tea Shops", desc: "Crispy vadas, bajjis with strong chai." },
+  "Vellore Biryani": { img: "images/biryani4.jpg", location: "Vellore Biryani Centre", desc: "Spicy biryani with tender meat and local flavors." },
+  "Vellore Sweets": { img: "images/sweet.jpg", location: "Sri Venkateshwara Sweets", desc: "Mysore Pak and traditional Vellore sweets." },
+  "Kothu Parotta - Vellore": { img: "images/parotta4.jpg", location: "Vellore Street Vendors", desc: "Spicy kothu parotta with curry and egg." },
+  "Roti and Kurma": { img: "images/roti.jpg", location: "Hotel Vasantha Bhavan", desc: "Soft rotis with flavorful vegetable kurma." },
+  "Prawn Masala": { img: "images/prawn1.jpg", location: "Ananda Bhavan", desc: "Spicy and tangy prawn curry served with rice or roti." },
+  "Thanjavur Biryani": { img: "images/biryani5.jpg", location: "Thanjavur Biryani Shop", desc: "Fragrant biryani with special spices and tender meat." },
+  "Thanjavur Vadai": { img: "images/vadai1.jpg", location: "Street Vendors", desc: "Crispy vadai, a popular street snack." },
+  "Thanjavur Parotta": { img: "images/parotta5.jpg", location: "Local Parotta Kadai", desc: "Layered parotta served with spicy curry." },
+  "Thanjavur Sweets": { img: "images/sweet1.jpg", location: "Sri Venkateswara Sweets", desc: "Mysore Pak, boondi laddoos, and more." },
+  "Prawn Curry - Thanjavur": { img: "images/prawn2.jpg", location: "Thanjavur Seafood Restaurants", desc: "Tangy prawn curry made with local spices." },
+  "Kanyakumari Seafood": { img: "images/seafood.jpg", location: "Kanyakumari Seafood Restaurants", desc: "Fresh fish and prawns cooked with regional spices." },
+  "Kanyakumari Fish Curry": { img: "images/fishcurry.jpg", location: "Local Fish Curry Stalls", desc: "Spicy and tangy fish curry served with rice." },
+  "Kanyakumari Idiyappam": { img: "images/idiyappam1.jpg", location: "Coastal Restaurants", desc: "Steamed rice noodles with coconut/egg curry." },
+  "Kanyakumari Parotta": { img: "images/parotta6.jpg", location: "Local Parotta Kadai", desc: "Flaky parottas with spicy kurma or curry." },
+  "Kanyakumari Halwa": { img: "images/halwa1.jpg", location: "Kanyakumari Sweet Shops", desc: "Traditional dessert made with jaggery and coconut." },
+  "Erode Biryani": { img: "images/biryani7.jpg", location: "Erode City", desc: "Rich and spicy biryani with tender meat and spices." },
+  "Erode Vadai": { img: "images/vadai2.jpg", location: "Local Vendors", desc: "Crispy vadai served with chutney and sambar." },
+  "Erode Parotta": { img: "images/parotta8.jpg", location: "Erode Parotta Kadai", desc: "Flaky parottas served with a variety of curries." },
+  "Erode Sweets": { img: "images/sweet3.jpg", location: "Sweet Shops", desc: "Fresh traditional sweets like Mysore Pak and Halwa." },
+  "Fish Curry - Erode": { img: "images/fishcurry1.jpg", location: "Local Restaurants", desc: "Spicy fish curry with local river catch." }
+};
+
+
+
+    function loadAllFoods() {
+      const container = document.getElementById('all-foods-list');
+      for (const name in foodData) {
+        const data = foodData[name];
+        const card = document.createElement('div');
+        card.className = 'food-card';
+        card.innerHTML = `
+          <img src="${data.img}" alt="${name}">
+          <h3>${name}</h3>
+          <p><strong>Location:</strong> ${data.location}</p>
+          <p>${data.desc}</p>
+          <button onclick="addFavorite('${name}')">Add to Favorites</button>
+        `;
+        container.appendChild(card);
+      }
+    }
+
+    function loadFavorites() {
+      const favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+      const container = document.getElementById('favorites-list');
+      container.innerHTML = '';
+      if (favorites.length === 0) {
+        container.innerHTML = '<p>No favorites added yet!</p>';
+        return;
+      }
+      favorites.forEach(name => {
+        const data = foodData[name];
+        if (data) {
+          const card = document.createElement('div');
+          card.className = 'food-card';
+          card.innerHTML = `
+            <img src="${data.img}" alt="${name}">
+            <h3>${name}</h3>
+            <p><strong>Location:</strong> ${data.location}</p>
+            <p>${data.desc}</p>
+            <button onclick="removeFavorite('${name}')">Remove</button>
+          `;
+          container.appendChild(card);
+        }
+      });
+    }
+
+    function addFavorite(name) {
+      let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+      if (!favorites.includes(name)) {
+        favorites.push(name);
+        localStorage.setItem('favorites', JSON.stringify(favorites));
+        loadFavorites();
+        alert(`${name} added to favorites!`);
+      } else {
+        alert(`${name} is already in favorites.`);
+      }
+    }
+
+    function removeFavorite(name) {
+      let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+      favorites = favorites.filter(item => item !== name);
+      localStorage.setItem('favorites', JSON.stringify(favorites));
+      loadFavorites();
+    }
+
+    function clearFavorites() {
+      if (confirm("Clear all favorite dishes?")) {
+        localStorage.removeItem('favorites');
+        loadFavorites();
+      }
+    }
+document.getElementById('searchBar').addEventListener('input', function () {
+  const searchText = this.value.toLowerCase();
+  const container = document.getElementById('all-foods-list');
+  container.innerHTML = '';
+  for (const name in foodData) {
+    if (name.toLowerCase().includes(searchText)) {
+      const data = foodData[name];
+      const card = document.createElement('div');
+      card.className = 'food-card';
+      card.innerHTML = `
+        <img src="${data.img}" alt="${name}">
+        <h3>${name}</h3>
+        <p><strong>Location:</strong> ${data.location}</p>
+        <p>${data.desc}</p>
+        <button onclick="addFavorite('${name}')">Add to Favorites</button>
+      `;
+      container.appendChild(card);
+    }
+  }
+});
+
+    window.onload = () => {
+      loadAllFoods();
+      loadFavorites();
+    };
+  </script>
+</body>
+</html>

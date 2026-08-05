@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Festival & Seasonal Foods Calendar - District Delights TN</title>
+    <link rel="stylesheet" href="festive&seasonal calender.css">
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <h1>DISTRICT DELIGHTS TN</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="Virtual Food Tour.html">Virtual Food Tour </a></li>
+        <li><a href="festive&seasonal calender.html">Festive & Seasonal Calender</a></li>
+        <li><a href="about-us.html">About Us</a></li>
+        <li><a href="contact-us.html">Contact Us</a></li>
+        <li><a href="reviews-and-ratings.html">Reviews & Ratings</a></li>
+        <li><a href="Personalized Food Dashboard.html">Personalized Food Dashboard</a></li>
+        <li><a href="Food Photography Gallery.html">Food Photography Gallery</a></li>
+                <li><a href="auth.html">Login</a></li>
+
+      </ul>
+    </nav>
+  </header>
+    <section class="food-calendar">
+        <h2>Festival & Seasonal Foods Calendar of Tamil Nadu</h2>
+        <p>Click on a festival or season to explore traditional foods enjoyed during that time.</p>
+
+        <!-- Festival Foods Section -->
+        <div class="calendar">
+            <h3>Festival Foods</h3>
+            <div class="grid-container">
+                <div class="grid-item" onclick="showDetails('pongal')">
+                    <img src="images/pongal.jpg" alt="Pongal">
+                    <p>🪔 Pongal (January)</p>
+                </div>
+                <div class="grid-item" onclick="showDetails('tamilNewYear')">
+                    <img src="images/new.jpg" alt="Tamil New Year">
+                    <p>🌸 Tamil New Year (April)</p>
+                </div>
+                <div class="grid-item" onclick="showDetails('aadi')">
+                    <img src="images/aadi.jpg" alt="Aadi Perukku">
+                    <p>🎋 Aadi Perukku (August)</p>
+                </div>
+                <div class="grid-item" onclick="showDetails('navaratri')">
+                    <img src="images/navatri.jpg" alt="Navaratri">
+                    <p>🪔 Navaratri (October)</p>
+                </div>
+                <div class="grid-item" onclick="showDetails('deepavali')">
+                    <img src="images/deepavali.jpg" alt="Deepavali">
+                    <p>🎇 Deepavali (November)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seasonal Foods Section -->
+        <div class="calendar">
+            <h3>Seasonal Foods</h3>
+            <div class="grid-container">
+                <div class="grid-item" onclick="showDetails('summer')">
+                    <img src="images/summer.jpg" alt="Summer Foods">
+                    <p>☀ Summer (March - June)</p>
+                </div>
+                <div class="grid-item" onclick="showDetails('monsoon')">
+                    <img src="images/monsoon.jpg" alt="Monsoon Foods">
+                    <p>🌧 Monsoon (July - September)</p>
+                </div>
+                <div class="grid-item" onclick="showDetails('winter')">
+                    <img src="images/winter.jpg" alt="Winter Foods">
+                    <p>❄ Winter (October - February)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal for Details -->
+        <div id="food-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <h3 id="modal-title"></h3>
+                <img id="modal-img" src="" alt="">
+                <p id="modal-desc"></p>
+                <a id="modal-link" href="#" target="_blank">More Info</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function showDetails(type) {
+            let title = document.getElementById("modal-title");
+            let img = document.getElementById("modal-img");
+            let desc = document.getElementById("modal-desc");
+            let link = document.getElementById("modal-link");
+            let modal = document.getElementById("food-modal");
+
+            const foodData = {
+                pongal: {
+                    title: "Pongal Festival (January)",
+                    img: "images/pongal.jpg",
+                    desc: "Traditional foods: Sakkarai Pongal (sweet rice), Ven Pongal, and sugarcane.",
+                    link: "https://en.wikipedia.org/wiki/Pongal_(festival)"
+                },
+                tamilNewYear: {
+                    title: "Tamil New Year (April)",
+                    img: "images/tamil_new_year.jpg",
+                    desc: "Celebrated with Mango Pachadi, Vadai, Payasam, and Lemon Rice.",
+                    link: "https://en.wikipedia.org/wiki/Tamil_New_Year"
+                },
+                aadi: {
+                    title: "Aadi Perukku (August)",
+                    img: "images/aadi_perukku.jpg",
+                    desc: "Special dishes include Chitrannam, Thayir Sadam (curd rice), and Sakkarai Pongal.",
+                    link: "https://en.wikipedia.org/wiki/Aadi_Perukku"
+                },
+                navaratri: {
+                    title: "Navaratri (October)",
+                    img: "images\navatri.jpg",
+                    desc: "Different types of Sundal (chickpeas, black-eyed peas) are prepared daily.",
+                    link: "https://en.wikipedia.org/wiki/Navaratri"
+                },
+                deepavali: {
+                    title: "Deepavali (November)",
+                    img: "images/deepavali.jpg",
+                    desc: "Famous sweets: Mysore Pak, Laddu, Badusha, and Diwali Legiyam.",
+                    link: "https://en.wikipedia.org/wiki/Diwali"
+                },
+                summer: {
+                    title: "Summer Foods (March - June)",
+                    img: "images/summer_food.jpg",
+                    desc: "Cooling foods: Neer More (buttermilk), Panagam, Elaneer, and Ragi Kool.",
+                    link: "https://en.wikipedia.org/wiki/Indian_summer"
+                },
+                monsoon: {
+                    title: "Monsoon Foods (July - September)",
+                    img: "images/monsoon_food.jpg",
+                    desc: "Rainy season favorites: Milagu Rasam, Adai Dosa, Hot Pakoras, Herbal Kashayam.",
+                    link: "https://en.wikipedia.org/wiki/Indian_monsoon"
+                },
+                winter: {
+                    title: "Winter Foods (October - February)",
+                    img: "images/winter_food.jpg",
+                    desc: "Warm foods: Hot Bajji, Pongal, Dry Fruits Halwa, and Sesame Balls (Ellu Urundai).",
+                    link: "https://en.wikipedia.org/wiki/Indian_winter"
+                }
+            };
+
+            let data = foodData[type];
+            title.innerHTML = data.title;
+            img.src = data.img;
+            desc.innerHTML = data.desc;
+            link.href = data.link;
+
+            modal.style.display = "block";
+        }
+
+        function closeModal() {
+            document.getElementById("food-modal").style.display = "none";
+        }
+    </script>
+</body>
+</html>

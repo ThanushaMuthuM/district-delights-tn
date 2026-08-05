@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popular Dishes - District Delights TN</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Global Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #b9eabf;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        /* Header */
+        header {
+            background-color: #28bf5f;
+            color: white;
+            padding: 0;
+        }
+
+        /* Navigation Bar */
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            text-align: center;
+        }
+
+        nav ul li {
+            display: inline-block;
+            margin-right: 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            display: inline-block;
+        }
+
+        nav ul li a:hover {
+            background-color: #18bd29;
+            border-radius: 5px;
+        }
+
+        /* Food Item Styles */
+        .food-item {
+            background-color: #fff;
+            padding: 15px;
+            width: 200px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease-in-out;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .food-item img {
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        .food-item h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+
+        .food-item p {
+            font-size: 16px;
+            color: black;
+            border-radius: 5px;
+           width: 100%;
+           margin:10px 0;
+        }
+
+        /* Favorite Button */
+        .food-item button {
+            background-color: #11c255;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .food-item button:hover {
+            background-color: #1fb429;
+        }
+
+        /* Search Box */
+        #search-box {
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-size: 16px;
+            width: 60%;
+            max-width: 300px;
+            border: 1px solid #ccc;
+        }
+
+        /* Food Grid Layout */
+        .food-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* 4 items per row */
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .food-container {
+                grid-template-columns: repeat(2, 1fr); /* 2 items per row */
+            }
+        }
+
+        /* Mobile Design */
+        @media (max-width: 480px) {
+            .food-container {
+                grid-template-columns: 1fr; /* 1 item per row */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>District Delights TN</h1>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="Virtual Food Tour.html">Virtual Food Tour</a></li>
+                <li><a href="festive&seasonal calender.html">Festive & Seasonal Calendar</a></li>
+                <li><a href="about-us.html">About Us</a></li>
+                <li><a href="contact-us.html">Contact Us</a></li>
+                <li><a href="reviews-and-ratings.html">Reviews & Ratings</a></li>
+                <li><a href="Personalized Food Dashboard.html">Personalized Food Dashboard</a></li>
+                <li><a href="Food Photography Gallery.html">Food Photography Gallery</a></li>
+                        <li><a href="auth.html">Login</a></li>
+
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Dashboard Section -->
+    <div class="container" id="dashboard-section">
+        
+
+        <!-- Search Box for Dishes -->
+        <section>
+            <input type="text" id="search-box" placeholder="Search dishes..." onkeyup="searchDishes()">
+        </section>
+
+        <!-- Food Items Grid -->
+      <section class="food-container">
+        <div class="food-item" data-name="Jigarthanda">
+            <img src="jigarthanda.jpg" alt="Jigarthanda">
+            <h2>Jigarthanda</h2>
+            <p><strong>Location:</strong> Vilakuthoon, Madurai</p>
+            <p>A refreshing Madurai drink made with milk, almond gum, and ice cream.</p>
+            <button onclick="addFavorite('Jigarthanda')">Add to Favorites</button>
+        </div>
+
+        <div class="food-item" data-name="Kari Dosa">
+            <img src="karidosa.jpg" alt="Kari Dosa">
+            <h2>Kari Dosa</h2>
+            <p><strong>Location:</strong> Konar Mess, Madurai</p>
+            <p>A thick dosa topped with spicy mutton keema.</p>
+            <button onclick="addFavorite('Kari Dosa')">Add to Favorites</button>
+        </div>
+
+        <div class="food-item" data-name="Madurai Mutton Biryani">
+            <img src="muttonbiriyani.jpg" alt="Madurai Mutton Biryani">
+            <h2>Madurai Mutton Biryani</h2>
+            <p><strong>Location:</strong> Temple Prasadam, Madurai</p>
+            <p>Aromatic biryani with tender mutton and rich spices.</p>
+            <button onclick="addFavorite('Madurai Mutton Biryani')">Add to Favorites</button>
+        </div>
+
+        <div class="food-item" data-name="Paruthi Paal">
+            <img src="paruthipaal.jpg" alt="Paruthi Paal">
+            <h2>Paruthi Paal</h2>
+            <p><strong>Location:</strong> Street Vendors, Madurai</p>
+            <p>A nutritious drink made from cottonseed milk.</p>
+            <button onclick="addFavorite('Paruthi Paal')">Add to Favorites</button>
+        </div>
+
+        <div class="food-item" data-name="Bun Parotta">
+            <img src="bunparotta.jpg" alt="Bun Parotta">
+            <h2>Bun Parotta</h2>
+            <p><strong>Location:</strong> Sri Meenakshi Bun Parotta Stall, Madurai</p>
+            <p>Fluffy and layered parotta, best served with curry.</p>
+            <button onclick="addFavorite('Bun Parotta')">Add to Favorites</button>
+        </div>
+        <div class="food-item">
+          <h2>1. Dindigul Biryani</h2>
+          <p><strong>Location:</strong> Famous Dindigul Thalappakatti 📍 Renowned for its aromatic biryani made with short-grain rice, tender mutton, and local spices.</p>
+          <img src="biryani.jpg" alt="Dindigul Biryani">
+          <button onclick="addFavorite('Dindigul Biryani')">Add to Favorites</button>
+        </div>
+        
+        <div class="food-item">
+          <h2>2. Dindigul Chicken Fry</h2>
+          <p><strong>Location:</strong> Venu Biryani 📍 Famous for crispy, spicy chicken fry, perfect with biryani or on its own.</p>
+          <img src="chickenfry.jpg" alt="Dindigul Chicken Fry">
+          <button onclick="addFavorite('Dindigul Chicken Fry')">Add to Favorites</button>
+        </div>
+        
+        <div class="food-item">
+          <h2>3. Kothu Parotta</h2>
+          <p><strong>Location:</strong> Sree Murugan Hotel 📍 Popular for its shredded parotta mixed with spicy meat, eggs, and spices.</p>
+          <img src="parotta1.jpg" alt="Kothu Parotta">
+          <button onclick="addFavorite('Kothu Parotta')">Add to Favorites</button>
+        </div>
+        
+        <div class="food-item">
+          <h2>4. Dindigul Tea</h2>
+          <p><strong>Location:</strong> Tea Shops Near Bus Stand 📍 Strong, flavorful tea enjoyed with snacks.</p>
+          <img src="tea.jpg" alt="Dindigul Tea">
+          <button onclick="addFavorite('Dindigul Tea')">Add to Favorites</button>
+        </div>
+        
+        <div class="food-item">
+          <h2>5. Fried Fish</h2>
+          <p><strong>Location:</strong> Dindigul Fish Fry Stall 📍 Famous for crispy fried fish, a popular street snack.</p>
+          <img src="friedfish.jpg" alt="Fried Fish">
+          <button onclick="addFavorite('Fried Fish')">Add to Favorites</button>
+        </div>
+        
+        <!-- Second Section of Food Items -->
+        
+        <div class="food-item">
+          <h2>1. Tirunelveli Halwa</h2>
+          <p><strong>Location:</strong> Iruttu Kadai 📍 Known for rich, ghee-laden Tirunelveli Halwa, a sweet dessert made with wheat and ghee.</p>
+          <img src="halwa.jpg" alt="Tirunelveli Halwa">
+          <button onclick="addFavorite('Tirunelveli Halwa')">Add to Favorites</button>
+        </div>
+        
+        <div class="food-item">
+          <h2>2. Nellai Sweets</h2>
+          <p><strong>Location:</strong> Nellai Sweets Shop 📍 Famous for traditional sweets like Mysore Pak and Boondi Ladoo.</p>
+          <img src="nellaisweets.jpg" alt="Nellai Sweets">
+          <button onclick="addFavorite('Nellai Sweets')">Add to Favorites</button>
+        </div>
+        
+        <div class="food-item">
+          <h2>1. Tirupur Kebab</h2>
+          <p><strong>Location:</strong> Saravana Kebab House 📍 Known for juicy, flavorful kebabs grilled to perfection.</p>
+          <img src="kebab.jpg" alt="Tirupur Kebab">
+          <button onclick="addFavorite('Tirupur Kebab')">Add to Favorites</button>
+        </div>
+        
+        <div class="food-item">
+          <h2>2. Chappathi with Mutton Curry</h2>
+          <p><strong>Location:</strong> Anbu Mess 📍 Soft chappathis served with rich, spicy mutton curry.</p>
+          <img src="chappathicurry.jpg" alt="Chappathi with Mutton Curry">
+          <button onclick="addFavorite('Chappathi with Mutton Curry')">Add to Favorites</button>
+        </div>
+        
+        <div class="food-item">
+          <h2>3. Fried Rice</h2>
+          <p><strong>Location:</strong> Tamil Nadu Biryani Centre 📍 Fluffy fried rice served with meats or veggies.</p>
+          <img src="friedrice.jpg" alt="Fried Rice">
+          <button onclick="addFavorite('Fried Rice')">Add to Favorites</button>
+        </div>
+        
+        <div class="food-item">
+          <h2>4. Dosa with Sambar</h2>
+          <p><strong>Location:</strong> Tasty Dosa Shop 📍 Crispy dosa served with sambar and chutneys.</p>
+          <img src="dosa.jpg" alt="Dosa with Sambar">
+          <button onclick="addFavorite('Dosa with Sambar')">Add to Favorites</button>
+        </div>
+    
+        <!-- Additional food items follow the same structure as above -->
+    </section>
+    </div>
+
+    <!-- Favorite Dishes Section -->
+    <div>
+        <h2>Your Favorite Dishes</h2>
+        <ul id="fav-list"></ul>
+    </div>
+
+    <!-- Form for Formspree -->
+    <form id="formspree" action="https://formspree.io/f/mdkaqdjy" method="POST">
+        <input type="hidden" name="username" id="form-username">
+        <input type="hidden" name="dish" id="form-dish">
+        <button type="submit" id="submit-form" style="display: none;">Submit</button>
+    </form>
+
+    <script>
+        // Function to add a dish to favorites
+function addFavorite(dish) {
+    let username = localStorage.getItem("username");
+    if (!username) {
+        alert("Please log in to add favorites.");
+        return;
+    }
+
+    let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+    if (!favorites.includes(dish)) {
+        favorites.push(dish);
+        localStorage.setItem("favorites", JSON.stringify(favorites));
+        displayFavorites();
+
+        // Send to Formspree using fetch (asynchronous request)
+        const formData = new FormData();
+        formData.append('username', username);
+        formData.append('dish', dish);
+
+        fetch('https://formspree.io/f/mdkaqdjy', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => {
+            if (response.ok) {
+                console.log('Form submitted successfully!');
+            } else {
+                console.error('Form submission failed:', response);
+            }
+        })
+        .catch(error => {
+            console.error('Error submitting the form:', error);
+        });
+    } else {
+        alert(dish + " is already in your favorites.");
+    }
+}
+
+// Function to display the list of favorite dishes
+function displayFavorites() {
+    let favList = document.getElementById("fav-list");
+    favList.innerHTML = "";
+    let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+    favorites.forEach(dish => {
+        let li = document.createElement("li");
+        li.textContent = dish;
+        favList.appendChild(li);
+    });
+}
+
+// Function to search dishes
+function searchDishes() {
+    let searchQuery = document.getElementById("search-box").value.toLowerCase();
+    let dishes = document.querySelectorAll(".food-item");
+
+    dishes.forEach(dish => {
+        let dishName = dish.getAttribute("data-name").toLowerCase();
+        if (dishName.includes(searchQuery)) {
+            dish.style.display = "block";
+        } else {
+            dish.style.display = "none";
+        }
+    });
+}
+
+// On page load
+window.onload = function () {
+    let username = localStorage.getItem("username");
+    if (username) {
+        document.getElementById("user-display").innerText = username;
+        displayFavorites();
+    }
+};
+
+    </script>
+
+</body>
+
+</html>

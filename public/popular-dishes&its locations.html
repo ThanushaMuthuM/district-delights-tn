@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popular Dishes - District Delights TN</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Global Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #b9eabf;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        /* Header */
+        header {
+            background-color: #28bf5f;
+            color: white;
+            padding: 0;
+        }
+
+        /* Navigation Bar */
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            text-align: center;
+        }
+
+        nav ul li {
+            display: inline-block;
+            margin-right: 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            display: inline-block;
+        }
+
+        nav ul li a:hover {
+            background-color: #18bd29;
+            border-radius: 5px;
+        }
+
+        /* Login Section */
+        .container {
+            padding: 20px;
+            max-width: 400px;
+            margin: 50px auto;
+            background-color: #fff;
+            color: #333;
+            border-radius: 8px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: #28bf5f;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #18bd29;
+        }
+
+        /* Dashboard Section */
+        .dashboard {
+            display: none;
+        }
+
+        /* Food Item Styles */
+        .food-item {
+            background-color: #fff;
+            padding: 15px;
+            width: 200px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease-in-out;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .food-item img {
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        .food-item h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+
+        /* Search Box */
+        #search-box {
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-size: 16px;
+            width: 60%;
+            max-width: 300px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<header>
+    <div class="logo">
+      <h1>DISTRICT DELIGHTS TN</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="popular-dishes&its locations.html">Popular Dishes & Its Locations</a></li>
+        <li><a href="festive&seasonal calender.html">Festive & Seasonal Calendar</a></li>
+        <li><a href="about-us.html">About Us</a></li>
+        <li><a href="contact-us.html">Contact Us</a></li>
+        <li><a href="reviews-and-ratings.html">Reviews & Ratings</a></li>
+        <li><a href="Personalized Food Dashboard.html">Personalized Food Dashboard</a></li>
+        <li><a href="Food Photography Gallery.html">Food Photography Gallery</a></li>
+                <li><a href="auth.html">Login</a></li>
+
+      </ul>
+    </nav>
+  </header>
+<body>
+
+
+    <!-- Login Section -->
+    <div class="container" id="login-section">
+        <h2>Login or Sign Up</h2>
+        <div class="input-group">
+            <input type="text" id="username" placeholder="Enter Username">
+        </div>
+        <button onclick="login()">Login</button>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div class="container dashboard" id="dashboard-section">
+        <h2>Welcome, <span id="user-display"></span>!</h2>
+
+        <!-- Search Box for Dishes -->
+        <section>
+            <input type="text" id="search-box" placeholder="Search dishes..." onkeyup="searchDishes()">
+        </section>
+
+        <!-- Food Items Grid -->
+        <section class="food-container">
+            <!-- Food Items (Example) -->
+            <div class="food-item" data-name="Jigarthanda">
+                <img src="images/jigarthanda.jpg" alt="Jigarthanda">
+                <h2>Jigarthanda</h2>
+                <p>A refreshing Madurai drink made with milk, almond gum, and ice cream.</p>
+                <button onclick="addFavorite('Jigarthanda')">Add to Favorites</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Favorite Dishes Section -->
+    <div>
+        <h2>Your Favorite Dishes</h2>
+        <ul id="fav-list"></ul>
+    </div>
+
+    <script>
+        // Function to login
+        function login() {
+            let username = document.getElementById("username").value;
+            if (username) {
+                localStorage.setItem("username", username);
+                showDashboard(username);
+            } else {
+                alert("Please enter a username.");
+            }
+        }
+
+        // Function to display the dashboard
+        function showDashboard(username) {
+            document.getElementById("login-section").style.display = "none";
+            document.getElementById("dashboard-section").style.display = "block";
+            document.getElementById("user-display").innerText = username;
+            displayFavorites();
+        }
+
+        // Function to add a dish to favorites
+        function addFavorite(dish) {
+            let username = localStorage.getItem("username");
+            if (!username) {
+                alert("Please log in to add favorites.");
+                return;
+            }
+
+            let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+            if (!favorites.includes(dish)) {
+                favorites.push(dish);
+                localStorage.setItem("favorites", JSON.stringify(favorites));
+                displayFavorites();
+            } else {
+                alert(dish + " is already in your favorites.");
+            }
+        }
+
+        // Function to display the list of favorite dishes
+        function displayFavorites() {
+            let favList = document.getElementById("fav-list");
+            favList.innerHTML = "";
+            let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+            favorites.forEach(dish => {
+                let li = document.createElement("li");
+                li.textContent = dish;
+                favList.appendChild(li);
+            });
+        }
+
+        // Function to search dishes
+        function searchDishes() {
+            let searchQuery = document.getElementById("search-box").value.toLowerCase();
+            let dishes = document.querySelectorAll(".food-item");
+
+            dishes.forEach(dish => {
+                let dishName = dish.getAttribute("data-name").toLowerCase();
+                if (dishName.includes(searchQuery)) {
+                    dish.style.display = "block";
+                } else {
+                    dish.style.display = "none";
+                }
+            });
+        }
+
+        // On page load
+        window.onload = function () {
+            let username = localStorage.getItem("username");
+            if (username) {
+                showDashboard(username);
+            }
+        };
+    </script>
+
+</body>
+
+</html>

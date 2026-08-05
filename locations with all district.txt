@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tamil Nadu Food Map</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    /* Style for Login Page */
+    .login-container {
+      width: 300px;
+      margin: 100px auto;
+      padding: 20px;
+      background-color: #f4f4f4;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    .login-container h2 {
+      text-align: center;
+    }
+    .login-container input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .login-container button {
+      width: 100%;
+      padding: 10px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+    }
+
+    /* Map Container Style */
+    #map {
+      height: 700px;
+      width: 100%;
+    }
+
+    /* Popup Content Style */
+    .popup-content {
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    /* Image Style for Popup */
+    .popup-content img {
+      width: 100%;
+      max-width: 300px; /* Adjust this width as needed */
+      height: auto;
+      border-radius: 8px; /* Rounded corners for images */
+      margin-bottom: 10px;
+    }
+
+    /* Title Style */
+    .popup-content b {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    /* Hotel Location Style */
+    .popup-content b {
+      font-size: 16px;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Page -->
+  <div id="loginPage" class="login-container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+
+  <!-- Map Page (Initially Hidden) -->
+  <div id="mapPage" style="display:none;">
+    <div id="map"></div>
+  </div>
+
+  <!-- Map Page (Initially Hidden) -->
+  <div id="mapPage" style="display:none;">
+    <div id="map"></div>
+  </div>
+
+</head>
+<body>
+
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    var map = L.map('map').setView([11.1271, 78.6569], 7); // Tamil Nadu center coordinates
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    // Adding famous food markers and hotel locations for each district
+    // Note: Replace the example URLs with actual image links
+
+    L.marker([13.0827, 80.2707]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Chennai</b><br>Famous Food: Chettinad Chicken<br><img src="chicken.jpg" alt="Chettinad Chicken"><br><b>Hotel:</b> Hotel Saravana Bhavan<br><b>Location:</b> 78/1, North Usman Road, T. Nagar, Chennai</div>');
+
+    L.marker([9.9192, 78.1198]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Madurai</b><br>Famous Food: Jigarthanda<br><img src="jigarthanda.jpg" alt="Jigarthanda"><br><b>Hotel:</b> Murugan Idli Shop<br><b>Location:</b> 34, Masi Street, Madurai</div>');
+
+    L.marker([11.0168, 76.9670]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Coimbatore</b><br>Famous Food: Kovai Karam Dosa<br><img src="https://example.com/kovai_karam_dosa.jpg" alt="Kovai Karam Dosa"><br><b>Hotel:</b> Sree Annapoorna<br><b>Location:</b> 120, Cross Cut Road, Coimbatore</div>');
+
+    L.marker([8.7079, 77.5285]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Tirunelveli</b><br>Famous Food: Halwa<br><img src="https://example.com/tirunelveli_halwa.jpg" alt="Tirunelveli Halwa"><br><b>Hotel:</b> Iruttu Kadai Halwa<br><b>Location:</b> Main Road, Tirunelveli</div>');
+
+    L.marker([12.9165, 79.1322]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Vellore</b><br>Famous Food: Vellore Curd Rice<br><img src="https://example.com/vellore_curd_rice.jpg" alt="Vellore Curd Rice"><br><b>Hotel:</b> Azhagarsamy Hotel<br><b>Location:</b> Vellore Fort, Vellore</div>');
+
+    L.marker([12.8310, 79.7030]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Kanchipuram</b><br>Famous Food: Kanchipuram Idli<br><img src="https://example.com/kanchipuram_idli.jpg" alt="Kanchipuram Idli"><br><b>Hotel:</b> Sri Saravana Bhavan<br><b>Location:</b> Kanchipuram Town, Kanchipuram</div>');
+
+    L.marker([11.6613, 78.1460]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Salem</b><br>Famous Food: Salem Biryani<br><img src="https://example.com/salem_biryani.jpg" alt="Salem Biryani"><br><b>Hotel:</b> Dindigul Thalappakatti<br><b>Location:</b> Salem Junction, Salem</div>');
+
+    L.marker([10.7905, 78.6891]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Trichy</b><br>Famous Food: Karaikudi Biryani<br><img src="https://example.com/karaikudi_biryani.jpg" alt="Karaikudi Biryani"><br><b>Hotel:</b> Hotel Dindigul Thalappakatti<br><b>Location:</b> Main Road, Trichy</div>');
+
+    L.marker([9.2676, 78.6047]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Ramanathapuram</b><br>Famous Food: Sundal<br><img src="https://example.com/sundal.jpg" alt="Sundal"><br><b>Hotel:</b> Hotel Rameswaram<br><b>Location:</b> Rameswaram, Ramanathapuram</div>');
+
+    L.marker([10.9733, 79.2923]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Tiruvarur</b><br>Famous Food: Tiruvarur Paniyaram<br><img src="https://example.com/tiruvarur_paniyaram.jpg" alt="Tiruvarur Paniyaram"><br><b>Hotel:</b> Vasantha Bhavan<br><b>Location:</b> Tiruvarur Main Street, Tiruvarur</div>');
+
+    L.marker([10.7890, 79.1385]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Thanjavur</b><br>Famous Food: Thanjavur Biryani<br><img src="https://example.com/thanjavur_biryani.jpg" alt="Thanjavur Biryani"><br><b>Hotel:</b> Sree Ariya Bhavan<br><b>Location:</b> Thanjavur Town, Thanjavur</div>');
+
+    L.marker([10.3655, 77.9791]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Dindigul</b><br>Famous Food: Dindigul Biryani<br><img src="https://example.com/dindigul_biryani.jpg" alt="Dindigul Biryani"><br><b>Hotel:</b> Dindigul Thalappakatti<br><b>Location:</b> Dindigul Town, Dindigul</div>');
+
+      L.marker([11.7023, 79.7627]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Cuddalore</b><br>Famous Food: Cuddalore Curd Rice<br><img src="https://example.com/cuddalore_curd_rice.jpg" alt="Cuddalore Curd Rice"><br><b>Hotel:</b> Hotel Abirami<br><b>Location:</b> Cuddalore Town, Cuddalore</div>');
+
+    L.marker([8.3030, 77.2653]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Kanyakumari</b><br>Famous Food: Kanyakumari Fish Curry<br><img src="https://example.com/kanyakumari_fish_curry.jpg" alt="Kanyakumari Fish Curry"><br><b>Hotel:</b> Sea View Hotel<br><b>Location:</b> Kanyakumari Town, Kanyakumari</div>');
+
+    L.marker([9.5898, 78.8763]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Theni</b><br>Famous Food: Theni Vada<br><img src="https://example.com/theni_vada.jpg" alt="Theni Vada"><br><b>Hotel:</b> Rajasthani Hotel<br><b>Location:</b> Main Street, Theni</div>');
+
+    L.marker([11.9333, 78.1200]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Namakkal</b><br>Famous Food: Namakkal Chicken<br><img src="https://example.com/namakkal_chicken.jpg" alt="Namakkal Chicken"><br><b>Hotel:</b> Saravana Bhavan<br><b>Location:</b> Namakkal Town, Namakkal</div>');
+
+    L.marker([11.5333, 79.7000]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Kallakurichi</b><br>Famous Food: Kallakurichi Paniyaram<br><img src="https://example.com/kallakurichi_paniyaram.jpg" alt="Kallakurichi Paniyaram"><br><b>Hotel:</b> Hotel Pandiyan<br><b>Location:</b> Kallakurichi Town, Kallakurichi</div>');
+
+    L.marker([9.6742, 77.9417]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Virudhunagar</b><br>Famous Food: Kothu Parotta<br><img src="https://example.com/kothu_parotta.jpg" alt="Kothu Parotta"><br><b>Hotel:</b> Hotel Star<br><b>Location:</b> Virudhunagar Town</div>');
+
+    L.marker([9.2100, 78.0379]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Ramanathapuram</b><br>Famous Food: Fish Curry<br><img src="https://example.com/ramanathapuram_fish_curry.jpg" alt="Fish Curry"><br><b>Hotel:</b> Hotel Muthumari<br><b>Location:</b> Ramanathapuram Town</div>');
+
+    L.marker([9.5989, 78.5105]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Sivagangai</b><br>Famous Food: Parotta<br><img src="https://example.com/parotta.jpg" alt="Parotta"><br><b>Hotel:</b> Hotel Tamilnadu<br><b>Location:</b> Sivagangai Town</div>');
+
+    L.marker([9.2783, 78.5828]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Tirunelveli</b><br>Famous Food: Nellai Tea Cake<br><img src="https://example.com/nellai_tea_cake.jpg" alt="Nellai Tea Cake"><br><b>Hotel:</b> Hotel T.N. Ramalingam<br><b>Location:</b> Tirunelveli</div>');
+
+    L.marker([9.1625, 79.6087]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Pudukkottai</b><br>Famous Food: Pudukottai Biryani<br><img src="https://example.com/pudukottai_biryani.jpg" alt="Pudukottai Biryani"><br><b>Hotel:</b> Azhagarsamy Hotel<br><b>Location:</b> Pudukkottai</div>');
+
+    L.marker([11.2289, 77.9930]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Perambalur</b><br>Famous Food: Perambalur Biryani<br><img src="https://example.com/perambalur_biryani.jpg" alt="Perambalur Biryani"><br><b>Hotel:</b> Hotel Amaravathi<br><b>Location:</b> Perambalur</div>');
+
+    L.marker([11.0735, 78.6889]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Arakkonam</b><br>Famous Food: Arakkonam Chicken Biryani<br><img src="https://example.com/arakkonam_biryani.jpg" alt="Arakkonam Chicken Biryani"><br><b>Hotel:</b> Hotel Grand Arakkonam<br><b>Location:</b> Arakkonam Town</div>');
+
+    L.marker([12.0156, 77.9046]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Villupuram</b><br>Famous Food: Villupuram Prawn Curry<br><img src="https://example.com/villupuram_prawn_curry.jpg" alt="Villupuram Prawn Curry"><br><b>Hotel:</b> Hotel Kumarasamy<br><b>Location:</b> Villupuram</div>');
+
+    L.marker([10.1571, 77.6619]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Tirupur</b><br>Famous Food: Tirupur Biryani<br><img src="https://example.com/tirupur_biryani.jpg" alt="Tirupur Biryani"><br><b>Hotel:</b> Tirupur Hotel<br><b>Location:</b> Tirupur Town</div>');
+
+    L.marker([11.7243, 78.1364]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Chengalpattu</b><br>Famous Food: Chengalpattu Chicken Curry<br><img src="https://example.com/chengalpattu_chicken_curry.jpg" alt="Chengalpattu Chicken Curry"><br><b>Hotel:</b> Chengalpattu Resort<br><b>Location:</b> Chengalpattu</div>');
+
+    L.marker([11.4116, 77.1357]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Dharmapuri</b><br>Famous Food: Dharmapuri Chicken<br><img src="https://example.com/dharmapuri_chicken.jpg" alt="Dharmapuri Chicken"><br><b>Hotel:</b> Dharmapuri Hotel<br><b>Location:</b> Dharmapuri</div>');
+
+    L.marker([10.1500, 77.3701]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Nilgiris</b><br>Famous Food: Nilgiris Tea and Pakoda<br><img src="https://example.com/nilgiris_tea.jpg" alt="Nilgiris Tea"><br><b>Hotel:</b> Blue Hills Hotel<br><b>Location:</b> Ooty, Nilgiris</div>');
+
+    L.marker([10.0115, 78.0657]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Karur</b><br>Famous Food: Karur Vada<br><img src="https://example.com/karur_vada.jpg" alt="Karur Vada"><br><b>Hotel:</b> Karur Hotel<br><b>Location:</b> Karur</div>');
+
+    L.marker([11.1844, 79.0190]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Vellore</b><br>Famous Food: Vellore Curd Rice<br><img src="https://example.com/vellore_curd_rice.jpg" alt="Vellore Curd Rice"><br><b>Hotel:</b> Azhagarsamy Hotel<br><b>Location:</b> Vellore Fort</div>');
+
+    L.marker([10.0809, 77.4318]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Perambalur</b><br>Famous Food: Perambalur Biryani<br><img src="https://example.com/perambalur_biryani.jpg" alt="Perambalur Biryani"><br><b>Hotel:</b> Hotel Amaravathi<br><b>Location:</b> Perambalur</div>');
+
+      L.marker([11.0846, 78.2475]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Arani</b><br>Famous Food: Arani Biryani<br><img src="https://example.com/arani_biryani.jpg" alt="Arani Biryani"><br><b>Hotel:</b> Hotel Rajini<br><b>Location:</b> Arani Town</div>');
+
+    L.marker([11.3662, 77.7015]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Ariyalur</b><br>Famous Food: Ariyalur Biryani<br><img src="https://example.com/ariyalur_biryani.jpg" alt="Ariyalur Biryani"><br><b>Hotel:</b> Sree Hotel<br><b>Location:</b> Ariyalur Town</div>');
+
+    L.marker([12.1882, 77.2181]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Pollachi</b><br>Famous Food: Pollachi Parotta<br><img src="https://example.com/pollachi_parotta.jpg" alt="Pollachi Parotta"><br><b>Hotel:</b> Hotel Anbu<br><b>Location:</b> Pollachi</div>');
+
+    L.marker([10.9236, 77.8479]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Theni</b><br>Famous Food: Theni Sambar<br><img src="https://example.com/theni_sambar.jpg" alt="Theni Sambar"><br><b>Hotel:</b> Rajasthani Hotel<br><b>Location:</b> Theni Town</div>');
+
+    L.marker([10.3428, 78.2899]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Attur</b><br>Famous Food: Attur Chicken Curry<br><img src="https://example.com/attur_chicken_curry.jpg" alt="Attur Chicken Curry"><br><b>Hotel:</b> Attur Restaurant<br><b>Location:</b> Attur</div>');
+
+    L.marker([11.4513, 77.9977]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Rajapalayam</b><br>Famous Food: Rajapalayam Biryani<br><img src="https://example.com/rajapalayam_biryani.jpg" alt="Rajapalayam Biryani"><br><b>Hotel:</b> Hotel Star<br><b>Location:</b> Rajapalayam Town</div>');
+
+    L.marker([9.3215, 77.6541]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Sivaganga</b><br>Famous Food: Chicken Fry<br><img src="https://example.com/sivaganga_chicken_fry.jpg" alt="Sivaganga Chicken Fry"><br><b>Hotel:</b> Hotel Sivaganga<br><b>Location:</b> Sivaganga Town</div>');
+
+    L.marker([10.7753, 77.2285]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Ooty</b><br>Famous Food: Ooty Varkey<br><img src="https://example.com/ooty_varkey.jpg" alt="Ooty Varkey"><br><b>Hotel:</b> Hotel Rockfort<br><b>Location:</b> Ooty, Nilgiris</div>');
+
+    L.marker([12.0342, 79.1358]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Ranipet</b><br>Famous Food: Ranipet Chicken Biryani<br><img src="https://example.com/ranipet_biryani.jpg" alt="Ranipet Biryani"><br><b>Hotel:</b> Hotel Tamilnadu<br><b>Location:</b> Ranipet Town</div>');
+
+    L.marker([10.4133, 78.1395]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Kumbakonam</b><br>Famous Food: Kumbakonam Degree Coffee<br><img src="https://example.com/kumbakonam_coffee.jpg" alt="Kumbakonam Coffee"><br><b>Hotel:</b> Hotel Raja Palace<br><b>Location:</b> Kumbakonam Town</div>');
+
+    L.marker([10.8333, 77.5407]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Karur</b><br>Famous Food: Karur Biryani<br><img src="https://example.com/karur_biryani.jpg" alt="Karur Biryani"><br><b>Hotel:</b> Hotel Karthik<br><b>Location:</b> Karur Town</div>');
+
+    L.marker([9.7823, 78.2739]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Srivilliputhur</b><br>Famous Food: Srivilliputhur Palkova<br><img src="https://example.com/srivilliputhur_palkova.jpg" alt="Srivilliputhur Palkova"><br><b>Hotel:</b> Hotel Sree Devi<br><b>Location:</b> Srivilliputhur</div>');
+
+    L.marker([9.6154, 77.5325]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Vikramasingapuram</b><br>Famous Food: Vikramasingapuram Fish Curry<br><img src="https://example.com/vikramasingapuram_fish_curry.jpg" alt="Vikramasingapuram Fish Curry"><br><b>Hotel:</b> Vikramasingapuram Hotel<br><b>Location:</b> Vikramasingapuram</div>');
+
+    L.marker([12.6494, 79.3827]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Chidambaram</b><br>Famous Food: Chidambaram Curd Rice<br><img src="https://example.com/chidambaram_curd_rice.jpg" alt="Chidambaram Curd Rice"><br><b>Hotel:</b> Hotel Vasanthi<br><b>Location:</b> Chidambaram</div>');
+
+    L.marker([10.0702, 79.2039]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Kollidam</b><br>Famous Food: Kollidam Seafood<br><img src="https://example.com/kollidam_seafood.jpg" alt="Kollidam Seafood"><br><b>Hotel:</b> Hotel Saravanan<br><b>Location:</b> Kollidam Town</div>');
+
+    L.marker([9.9653, 77.7312]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Vadalur</b><br>Famous Food: Vadalur Curry<br><img src="https://example.com/vadalur_curry.jpg" alt="Vadalur Curry"><br><b>Hotel:</b> Hotel Arul<br><b>Location:</b> Vadalur Town</div>');
+
+    L.marker([10.4465, 79.6939]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Pudukkottai</b><br>Famous Food: Pudhukkottai Parotta<br><img src="https://example.com/pudhukkottai_parotta.jpg" alt="Pudhukkottai Parotta"><br><b>Hotel:</b> Hotel Kizhavan<br><b>Location:</b> Pudukkottai Town</div>');
+
+    L.marker([11.0419, 77.1531]).addTo(map)
+      .bindPopup('<div class="popup-content"><b>Chennai</b><br>Famous Food: Chettinad Chicken<br><img src="https://example.com/chettinad_chicken.jpg" alt="Chettinad Chicken"><br><b>Hotel:</b> Hotel Saravana Bhavan<br><b>Location:</b> T. Nagar, Chennai</div>');
+
+    // Add remaining districts following similar pattern...
+
+  </script>
+</body>
+</html>

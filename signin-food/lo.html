@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>District Delights TN - Login/Sign Up</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: url('images/food-bg.jpg') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background-color: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      overflow: hidden;
+      width: 90%;
+      max-width: 800px;
+      display: flex;
+    }
+    .form-container {
+      flex: 1;
+      padding: 40px;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #ff4d4d;
+    }
+    input {
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    button {
+      background-color: #ff4d4d;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 15px;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #e03e3e;
+    }
+    .toggle-panel {
+      flex: 1;
+      background-color: #fff3f3;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+    }
+    .toggle-panel h2 {
+      color: #ff4d4d;
+    }
+    .toggle-panel p {
+      margin: 20px 0;
+    }
+    .toggle-panel button {
+      background-color: transparent;
+      border: 2px solid #ff4d4d;
+      color: #ff4d4d;
+      transition: 0.3s;
+    }
+    .toggle-panel button:hover {
+      background-color: #ff4d4d;
+      color: white;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .toggle-panel {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" id="container">
+  <div class="form-container" id="signInForm">
+    <form action="#" method="POST">
+      <h2>Sign In</h2>
+      <input type="email" placeholder="Email" required />
+      <input type="password" placeholder="Password" required />
+      <button type="submit">Login</button>
+    </form>
+  </div>
+
+  <div class="form-container" id="signUpForm" style="display: none;">
+    <form action="#" method="POST">
+      <h2>Sign Up</h2>
+      <input type="text" placeholder="Full Name" required />
+      <input type="email" placeholder="Email" required />
+      <input type="password" placeholder="Password" required />
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+  <div class="toggle-panel">
+    <h2>Welcome to District Delights TN</h2>
+    <p id="toggleText">Don't have an account?</p>
+    <button onclick="toggleForm()">Switch to Sign Up</button>
+  </div>
+</div>
+
+<script>
+  const signInForm = document.getElementById("signInForm");
+  const signUpForm = document.getElementById("signUpForm");
+  const toggleText = document.getElementById("toggleText");
+  const toggleButton = document.querySelector(".toggle-panel button");
+
+  function toggleForm() {
+    const signInVisible = signInForm.style.display !== "none";
+    signInForm.style.display = signInVisible ? "none" : "block";
+    signUpForm.style.display = signInVisible ? "block" : "none";
+    toggleText.textContent = signInVisible ? "Already have an account?" : "Don't have an account?";
+    toggleButton.textContent = signInVisible ? "Switch to Sign In" : "Switch to Sign Up";
+  }
+</script>
+
+</body>
+</html>

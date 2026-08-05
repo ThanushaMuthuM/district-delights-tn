@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>DISTRICT DELIGHTS TN</title>
+    <style>
+ /* Header Section Styling */
+header {
+    background: rgba(76, 175, 104, 0.8); /* Semi-transparent background */
+    color: white;
+    padding: 20px 50px;
+    z-index: 1; /* Ensure header stays above video */
+    display: flex;
+    align-items: center;  /* Vertically center the content */
+    justify-content: space-between;  /* Space out the items */
+}
+
+/* Logo Styling */
+.logo {
+    display: inline-block;  /* Make logo inline with text */
+    margin-right: 15px;  /* Add some space between the logo and the text */
+}
+
+.logo-image {
+    height: 80px;  /* Set the logo height */
+    width: auto;   /* Maintain the aspect ratio */
+}
+
+/* Logo Text Styling */
+.logo-text h1 {
+    font-size: 2.5em;
+    margin: 0;  /* Remove margin around the h1 */
+}
+
+/* Navigation Menu Styling */
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;  /* Align the navigation items horizontally */
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #FFEB3B;
+}
+/* Full-screen background video */
+#background-video {
+    position: fixed;  /* Fixes the video in place */
+    top: 0;           /* Aligns it to the top of the screen */
+    left: 0;          /* Aligns it to the left of the screen */
+    width: 100%;      /* Ensures it covers the entire width */
+    height: 100%;     /* Ensures it covers the entire height */
+    object-fit: cover; /* Ensures the video covers the area without stretching */
+    z-index: -1;      /* Keeps the video behind the content */
+}
+
+
+        /* Content Section Styling */
+        section {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 2s ease-in-out; /* Fade-in animation */
+            overflow-y: auto; /* Enable vertical scrolling only when needed */
+        }
+        #home-content{
+          background-color: white;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5em;
+            color: #4caf68;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            margin-top: 20px;
+            font-size: 1.8em;
+            color: #333;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+
+        ul li {
+            font-size: 1.1em;
+            margin: 10px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px 0;
+            background: #4caf68;
+            color: white;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+            z-index: 1; /* Ensure footer stays above video */
+        }
+
+        /* Fade-in animation for content */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+       /* Banner Section Styling */
+.banner {
+    position: relative;
+    height: 150px;
+    display: flex;
+    overflow: hidden;
+    justify-content: center;
+    align-items: center;
+}
+
+.banner-text {
+    color: white;
+    text-align: center;
+}
+
+.banner-text h2 {
+    font-size: 2.5em;  /* Reduced from 2.5em to 1.8em */
+}
+
+.banner-text p {
+    font-size: 1em;  /* Reduced from 1.2em to 1em */
+}
+
+    /* Menu Container Styling */
+.menu-container {
+    background-color: #f0f0f0;  /* Light background color */
+    padding: 50px 0;  /* Adds space above and below the entire section */
+    margin-top: 40px;  /* Adds space above the container */
+    border-radius: 10px;  /* Rounded corners */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);  /* Shadow around the container */
+    text-align: center;  /* Centers the text in the section */
+}
+
+/* Menu Section Styling */
+.menu {
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.9);  /* White background with slight transparency */
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);  /* Adds shadow to create separation */
+}
+
+.menu h2 {
+    text-align: center;
+    font-size: 2.5em;
+    color: #4caf68;
+    margin-bottom: 20px;
+}
+
+.menu-items {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;  /* Adds space between menu items */
+}
+
+.menu-item {
+    width: 30%;
+    margin-bottom: 20px;
+    text-align: center;
+    border-radius: 10px;
+    overflow: hidden;  /* Keeps image within the bounds of the item */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);  /* Adds shadow for depth */
+    transition: transform 0.3s ease;  /* Smooth transition for hover effect */
+}
+
+.menu-item:hover {
+    transform: scale(1.05);  /* Slightly enlarges the menu item on hover */
+}
+
+.menu-item img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;  /* Ensures images have rounded corners */
+}
+
+.menu-item h3 {
+    font-size: 1.8em;
+    color: #333;
+    margin-top: 10px;
+}
+
+.menu-item p {
+    font-size: 1em;
+    color: #666;
+    margin-top: 10px;
+}
+/* Add login button styling */
+    .login-btn {
+      background-color: white;
+      color: #4caf68;
+      font-weight: bold;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .login-btn:hover {
+      background-color: #e0f2e9;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none; 
+      position: fixed;
+      z-index: 100;
+      left: 0; top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.6);
+    }
+
+    .modal-content {
+      background-color: white;
+      margin: 10% auto;
+      padding: 30px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    .modal-content h2 {
+      color: #4caf68;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .modal-content input[type="text"],
+    .modal-content input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .modal-content button {
+      width: 100%;
+      padding: 10px;
+      background-color: #4caf68;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .modal-content button:hover {
+      background-color: #45a05a;
+    }
+
+    .close {
+      float: right;
+      font-size: 24px;
+      cursor: pointer;
+      color: #aaa;
+    }
+
+    .close:hover {
+      color: black;
+    }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background Video -->
+    <video id="background-video" autoplay muted loop>
+        <source src="https://videos.pexels.com/video-files/3209239/3209239-sd_640_360_25fps.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <header>
+        <div class="logo">
+            <img src="images/logo.jpg" alt="District Delights Logo" class="logo-image"> <!-- Add your logo image here -->
+        </div>
+        <div class="logo-text">
+            <h1>DISTRICT DELIGHTS TN</h1> <!-- Keep the text header here -->
+        </div>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="Virtual Food Tour.html">Virtual Food Tour</a></li>
+                <li><a href="festive&seasonal calender.html">Festive & Seasonal Calendar</a></li>
+                <li><a href="about-us.html">About Us</a></li>
+                <li><a href="contact-us.html">Contact Us</a></li>
+                <li><a href="reviews-and-ratings.html">Reviews & Ratings</a></li>
+                <li><a href="Personalized Food Dashboard.html">Personalized Food Dashboard</a></li>
+                <li><a href="Food Photography Gallery.html">Food Photography Gallery</a></li>
+                <li><a href="auth.html">Login</a></li>
+
+            </ul>
+        </nav>
+    </header>
+    
+    <!-- Main Banner Section with Video Background -->
+    <section id="home" class="banner">
+        <div class="banner-text">
+            <h2>Welcome to District Delights TN Website</h2>
+            <p>Emphasized "Where to Find" Each Dish.</p>
+        </div>
+    </section>
+
+    <!-- Home Section Content -->
+    <section id="home-content">
+        <h3>🍽 What’s Cooking?</h3>
+        <ul>
+            <li>✅ Discover Tamil Nadu’s legendary dishes 🔥</li>
+            <li>✅ Find the best local eateries near you 📍</li>
+            <li>✅ Experience the diverse flavors of every district 🌆</li>
+        </ul>
+
+        <h3>🍛 Popular Dishes Right Now</h3>
+        <ul>
+            <li>🥘 Dindigul Biryani – Fragrant & flavorful!</li>
+            <li>🥗 Kumbakonam Degree Coffee – A filter coffee lover’s dream! ☕</li>
+            <li>🍢 Thoothukudi Macaroon – A crunchy delight!</li>
+        </ul>
+        <p>Explore more on our Popular Dishes page!</p>
+
+        <h3>📍 Explore by Location</h3>
+        <p>Find out where to get the best traditional food near you! From Coimbatore's Kari Dosa 🥞 to Rameswaram's Seafood Platters 🦐, taste Tamil Nadu like never before.</p>
+        <p><a href="popular-dishes&its locations.html">🔍 Find Restaurants Now</a></p>
+
+        <h3>💬 Reviews & Ratings</h3>
+        <p>Loved a dish? Share your experience and help fellow foodies find the best flavors! 🌟</p>
+        <ul>
+            <li>🚀 Start your food journey with District Delights TN today!</li>
+            <li>📍 Find. Taste. Relish.</li>
+        </ul>
+        <h2>Popular Dishes and Their Locations</h2>
+        <div class="menu-items">
+            <div class="menu-item">
+                <img src="fullplatter.jpg" alt="Dish 1">
+                <h3>The Tamil Nadu Thali – A Complete Meal</h3>
+                <p>Best Experience: Traditional restaurants like Saravana Bhavan,and Mess-style eateries. Where to Find: Madurai, and Coimbatore offer the most authentic banana leaf meals.</p>
+            </div>
+            <div class="menu-item">
+                <img src="map.jpg" alt="Dish 2">
+                <h3>District Delights with a TamilNadu Map</h3>
+                <p>Tamil Nadu is a food lover’s paradise, with each district offering unique specialties. The map visually represents Tamil Nadu's rich food culture.</p>
+            </div>
+            <div class="menu-item">
+                <img src="fullplatterlocation.jpg" alt="Dish 3">
+                <h3>Full Platter of Tamil Nadu: A Culinary Journey</h3>
+                <p>Here's a full platter showcasing the best dishes and where to find them! The location pin in the image signifies where to find these dishes.</p>
+            </div>
+        </div>
+    </section>
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2025 District Delights TN | www.districtdelightstn.com</p>
+    </footer>
+</body>
+
+</html>

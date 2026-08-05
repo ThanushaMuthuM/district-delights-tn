@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard - District Delights TN</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f9f9f9;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background-color: #fff;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background-color: #222;
+      color: white;
+    }
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+    .delete-btn {
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .delete-btn:hover {
+      background-color: #c0392b;
+    }
+    #adminPass {
+      width: 200px;
+      padding: 6px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>👨‍💻 Admin - User Management</h1>
+
+  <label for="adminPass">Admin Password:</label>
+  <input type="password" id="adminPass" placeholder="Enter admin password" />
+
+  <table id="userTable">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    async function loadUsers() {
+      const res = await fetch('/admin/users');
+      const data = await res.json();
+
+      const tbody = document.querySelector('#userTable tbody');
+      tbody.innerHTML = ''; // clear before repopulating
+
+      data.users.forEach(user => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${user.index}</td>
+          <td>${user.name}</td>
+          <td>${user.email}</td>
+<td><button class="delete-btn" onclick="deleteUser(${user.index})">Delete</button></td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function deleteUser(index) {
+      const adminPassword = document.getElementById('adminPass').value.trim();
+      if (!adminPassword) return alert("Please enter admin password.");
+
+      const confirmed = confirm(`Are you sure you want to delete user at index ${index}?`);
+      if (!confirmed) return;
+
+      const res = await fetch('/admin/delete-user-by-index', {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ index, adminPassword })
+      });
+
+      const message = await res.text();
+      alert(message);
+      loadUsers(); // reload after deletion
+    }
+
+    // Load on page load
+    loadUsers();
+  </script>
+</body>
+</html>

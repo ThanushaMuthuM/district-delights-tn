@@ -1,0 +1,369 @@
+
+/* Menu Section styles */
+.menu {
+  padding: 40px 20px;
+  text-align: center;
+  background-color: #fff;
+}
+
+.menu h2 {
+  font-size: 2em;
+  margin-bottom: 20px;
+}
+
+.menu-items {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+.menu-item {
+  background: #4caf68;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  margin: 10px;
+  padding: 20px;
+  width: 300px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  opacity: 0; /* Start hidden */
+  transform: translateY(20px); /* Start slightly lower */
+  animation: fadeInUp 0.5s forwards; /* Animation */
+  animation-delay: 0.3s; /* Delay for staggered effect */
+}
+
+.menu-item img {
+  width: 100%;
+  border-radius: 5px;
+}
+
+.menu-item h3 {
+  margin: 15px 0 10px;
+}
+
+/* Footer styles */
+footer {
+  background: #4caf68;
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+  position: relative;
+  bottom: 0;
+  width: 100%;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+      opacity: 0;
+  }
+  to {
+      opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+      transform: translateY(-50px);
+      opacity: 0;
+  }
+  to {
+      transform: translateY(0);
+      opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+      opacity: 0;
+      transform: translateY(20px);
+  }
+  to {
+      opacity: 1;
+      transform: translateY(0);
+  }
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  /* You can add responsive styles for other sections here if needed */
+}
+/* Reset default margin and padding for all elements */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Include padding and border in element's total width and height */
+}
+
+/* Set body and html to full height */
+body, html {
+  height: 100%;
+}
+
+/* Style for the fixed navigation bar */
+.navbar {
+  position: fixed; /* Fixed position to stay at the top */
+  top: 0;
+  left: 0;
+  width: 100%; /* Full width */
+  background-color: rgba(201, 46, 46, 0.7); /* Semi-transparent background */
+  color: white; /* Text color */
+  padding: 10px 20px; /* Padding around the navbar */
+  z-index: 1000; /* Ensure it stays above other content */
+  display: none; /* Flexbox for layout */
+  justify-content: space-between; /* Space between items */
+  align-items: center; /* Center items vertically */
+}
+
+/* Style for the navigation links */
+.navbar nav ul {
+  list-style: none; /* Remove bullet points */
+  display: flex; /* Flexbox for horizontal layout */
+}
+
+.navbar nav ul li {
+  margin-left: 20px; /* Space between links */
+}
+
+.navbar nav ul li a {
+  color: white; /* Link color */
+  text-decoration: none; /* Remove underline */
+  font-weight: bold; /* Bold text */
+}
+
+/* Container for the video background */
+.video-background {
+  position: fixed; /* Fixed position to cover the entire viewport */
+  top: 0;
+  left: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: hidden; /* Hide any overflow */
+  z-index: -1; /* Send the video behind other content */
+}
+
+/* Style for the video element */
+.video-background video {
+  min-width: 100%; /* Ensure the video covers the width */
+  min-height: 100%; /* Ensure the video covers the height */
+  width: auto; /* Maintain aspect ratio */
+  height: auto; /* Maintain aspect ratio */
+  position: absolute; /* Positioning for full coverage */
+  top: 50%; /* Center the video vertically */
+  left: 50%; /* Center the video horizontally */
+  transform: translate(-50%, -50%); /* Center the video */
+}
+
+/* Style for the overlay content */
+.content {
+  position: relative; /* Position relative to the video */
+  z-index: 1; /* Bring content above the video */
+  color: white; /* Text color */
+  text-align: center; /* Center text */
+  padding: 20px; /* Padding around content */
+  font-family: Arial, sans-serif; /* Font style */
+  margin-top: 100px; 
+}
+/* Reset some default styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* General Page Styling */
+body {
+  font-family: 'Arial', sans-serif;
+  line-height: 1.6;
+  color: white;
+  background-color: #f4f4f4
+}
+
+/* Header Styling */
+header {
+  background: #4caf68;
+  color: white;
+  padding: 20px 0;
+  text-align: center;
+  animation: fadeIn 1s ease-in;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.5em;
+}
+
+/* Navigation */
+nav ul {
+  list-style: none;
+  padding: 0;
+}
+
+nav ul li {
+  display: inline;
+  margin: 0 15px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+  color: #FFEB3B;
+}
+
+/* Search Box */
+#searchBox {
+  width: 80%;
+  max-width: 400px;
+  padding: 10px;
+  margin: 20px auto;
+  display: block;
+  font-size: 16px;
+  border-radius: 5px;
+  border: none;
+}
+
+/* Food Section Layout */
+#popular {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  animation: fadeInUp 1s ease-in;
+}
+/* General Styles */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f8f8f8;
+  color: #333;
+}
+
+/* Header */
+header {
+  background-color: #4caf68; /* Vibrant orange */
+  padding: 15px;
+  text-align: center;
+  color: white;
+}
+
+.logo h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    nav ul li {
+      display: inline;
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #FFEB3B;
+    }
+/* Search Box */
+#searchBox {
+  width: 90%;
+  max-width: 400px;
+  padding: 10px;
+  margin: 20px auto;
+  display: block;
+  border: 2px solid #4caf68;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+/* Popular Dishes Section */
+#popular {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Food Item */
+.food-item {
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.food-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.food-item img {
+  width: 100%;
+  max-height: 180px;
+  border-radius: 10px;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.food-item h2 {
+  font-size: 18px;
+  margin-bottom: 5px;
+  color: #4caf68;
+}
+
+.food-item p {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+/* Container for District-Specific Foods */
+.container {
+  text-align: center;
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+.container h1 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #4caf68;
+}
+
+/* Footer */
+footer {
+  background: #333;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  nav ul {
+      flex-direction: column;
+  }
+  
+  nav li {
+      margin-bottom: 10px;
+  }
+}
+

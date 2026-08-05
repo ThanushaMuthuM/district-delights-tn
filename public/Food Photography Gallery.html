@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Photography Gallery - District Delights TN</title>
+  <style>
+    /* Reset default margin/padding */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      line-height: 1.6;
+      background-color: #f4f4f4;
+      color: #333;
+      padding: 20px;
+    }
+
+    
+    /* Header */
+    header {
+        background-color: #4caf68;
+        color: white;
+        padding: 10px;
+        text-align: center;
+    }
+
+    /* Navigation Bar */
+    nav ul {
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+        text-align: center;
+    }
+
+    nav ul li {
+        display: inline-block;
+        margin-right: 15px;
+    }
+
+    nav ul li a {
+        color: white;
+        text-decoration: none;
+        padding: 10px;
+        display: inline-block;
+    }
+
+    nav ul li a:hover {
+        background-color: #4caf68;
+        border-radius: 5px;
+    }
+    /* Gallery Styles */
+    .gallery-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      background-color: white;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-bottom: 2px solid #ddd;
+    }
+
+    .gallery-item .vote-btn {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background-color: #4caf68;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .gallery-item .vote-btn:hover {
+      background-color: #4caf68;
+    }
+
+    .gallery-item .vote-count {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background-color: rgba(0, 0, 0, 0.5);
+      color: white;
+      padding: 5px;
+      border-radius: 5px;
+    }
+
+    .upload-section {
+      margin-top: 30px;
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .upload-section input[type="file"] {
+      display: block;
+      margin: 10px 0;
+    }
+
+    .upload-section button {
+      padding: 10px 20px;
+      background-color: #4caf68;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .upload-section button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>District Delights TN</h1>
+    <nav>
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="Virtual Food Tour.html">Virtual Food Tour</a></li>
+            <li><a href="festive&seasonal calender.html">Festive & Seasonal Calendar</a></li>
+            <li><a href="about-us.html">About Us</a></li>
+            <li><a href="contact-us.html">Contact Us</a></li>
+            <li><a href="reviews-and-ratings.html">Reviews & Ratings</a></li>
+            <li><a href="Personalized Food Dashboard.html">Personalized Food Dashboard</a></li>
+            <li><a href="Food Photography Gallery.html">Food Photography Gallery</a></li>
+                    <li><a href="auth.html">Login</a></li>
+
+        </ul>
+    </nav>
+  </header>
+
+  <div class="upload-section">
+    <h2>Upload Your Food Photography</h2>
+    <h3>Share your best food shots and vote for your favorites!</h3>
+    <form id="upload-form">
+      <input type="file" id="food-photo" accept="image/*" required>
+      <button type="submit">Upload Photo</button>
+    </form>
+  </div>
+
+  <div class="gallery-container" id="gallery">
+    <!-- Food photos will be displayed here -->
+  </div>
+
+  <script>
+    // Retrieve existing food photos from localStorage
+    let foodPhotos = JSON.parse(localStorage.getItem('foodPhotos')) || [];
+    let nextId = foodPhotos.length > 0 ? foodPhotos[foodPhotos.length - 1].id + 1 : 1;
+
+    // Function to render the gallery
+    function renderGallery() {
+      const gallery = document.getElementById('gallery');
+      gallery.innerHTML = ''; // Clear the gallery
+      foodPhotos.forEach(photo => {
+        const item = document.createElement('div');
+        item.classList.add('gallery-item');
+        item.innerHTML = `
+          <img src="${photo.src}" alt="Food Image">
+          <button class="vote-btn" onclick="vote(${photo.id})" ${photo.hasVoted ? 'disabled' : ''}>Like</button>
+          <div class="vote-count">${photo.votes} Likes</div>
+        `;
+        gallery.appendChild(item);
+      });
+    }
+
+    // Function to handle voting
+    function vote(id) {
+      const photo = foodPhotos.find(p => p.id === id);
+      if (photo) {
+        photo.votes += 1;
+        photo.hasVoted = true; // Mark as voted
+        // Save updated photos back to localStorage
+        localStorage.setItem('foodPhotos', JSON.stringify(foodPhotos));
+        renderGallery(); // Re-render gallery to update vote count
+      }
+    }
+
+    // Handle photo upload
+    const uploadForm = document.getElementById('upload-form');
+    uploadForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const fileInput = document.getElementById('food-photo');
+      const file = fileInput.files[0];
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const newPhoto = {
+            id: nextId++, // Incremental ID to prevent duplication
+            src: e.target.result,
+            votes: 0,
+            hasVoted: false // Flag to track voting
+          };
+          foodPhotos.push(newPhoto); // Add the new photo to the array
+          // Save the updated array to localStorage
+          localStorage.setItem('foodPhotos', JSON.stringify(foodPhotos));
+          renderGallery(); // Re-render the gallery with the new photo
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Initial render of gallery
+    renderGallery();
+  </script>
+
+</body>
+</html>
